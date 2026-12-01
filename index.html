@@ -158,5 +158,44 @@ async function shortenGift(url){const cached=shortCache(url);if(cached)return ca
   rep('</style>',`.contact{display:flex!important;justify-content:center;align-items:stretch;gap:0;width:100%;max-width:460px;margin:22px auto;overflow:hidden}.contact a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:12px 7px;line-height:1.4}.gift-reading .contact{max-width:360px}.gift-reading{box-sizing:border-box;padding-bottom:24px}.details .detail b{overflow-wrap:anywhere;text-align:end}#result[hidden]{display:none!important}</style>`);
   soft('V7 -->','V8 -->');
   return html;
-})(html)}catch(e){console.error('Sukra V8 patch failed',e)}document.open();document.write(html);document.close()}catch(e){console.error(e);document.getElementById('status').textContent='تعذّر تحميل الموقع. يرجى تحديث الصفحة.'}})();
+})(html)}catch(e){console.error('Sukra V8 patch failed',e)}html=(function enhanceV9(html){
+  const rep=(a,b)=>{if(!html.includes(a))throw Error("V9 mismatch: "+a.slice(0,80));html=html.replace(a,()=>b)};
+  function bookingData(raw){
+    if(!raw)throw Error('missing booking token');
+    let token=String(raw).trim().replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\s]/g,'');
+    try{token=decodeURIComponent(token)}catch{}
+    token=token.replace(/ /g,'+').replace(/[.,;!?،؛؟]+$/,'');
+    let data=decode(token);
+    if(Array.isArray(data)){
+      if(data.length<7)throw Error('incomplete booking');
+      const pickup=new Date(Number(data[2])*60000),delivery=new Date(Number(data[3])*60000);
+      if(data[2]==null||data[3]==null||!Number.isFinite(pickup.getTime())||!Number.isFinite(delivery.getTime()))throw Error('missing booking dates');
+      const o={...defaults.booking,type:'booking',id:String(data[0]||''),name:String(data[1]||''),event:pickup.toISOString(),pickup:pickup.toISOString(),delivery:delivery.toISOString(),staff:String(data[4]||''),staffPhone:String(data[5]||''),occasion:String(data[6]||'')};
+      if(Array.isArray(data[7]))['title','thanks','countLabel','dayMessage','reviewTitle'].forEach((k,i)=>{if(typeof data[7][i]==='string')o[k]=data[7][i]});
+      return o;
+    }
+    if(!data||typeof data!=='object'||data.type!=='booking')throw Error('not booking');
+    const pickup=new Date(data.pickup||data.event),delivery=new Date(data.delivery||data.pickup||data.event);
+    if(!Number.isFinite(pickup.getTime())||!Number.isFinite(delivery.getTime()))throw Error('invalid booking dates');
+    return {...defaults.booking,...data,type:'booking',event:pickup.toISOString(),pickup:pickup.toISOString(),delivery:delivery.toISOString()};
+  }
+  function showBookingLink(raw){
+    let data;
+    try{data=bookingData(raw)}catch(e){console.warn('Booking data could not be read',e);return invalidCustomerLink()}
+    try{return booking(data)}catch(e){
+      console.error('Booking display error',e);
+      set(`<h1>${esc(data.title||'تفاصيل حجزكم')}</h1><p>${esc(data.name||'')}</p><div class="panel"><p>${esc(data.thanks||'')}</p>${[['موعد الاستلام',data.pickup],['موعد التسليم المتوقع',data.delivery]].map(([label,date])=>`<div class="detail"><span>${label}</span><b>${esc(new Date(date).toLocaleString('ar-OM',{timeZone:'Asia/Muscat'}))}</b></div>`).join('')}<div class="detail"><span>المسؤول عن التسليم</span><b>${esc(data.staff||'—')}</b></div>${data.staffPhone?`<p dir="ltr">${esc(data.staffPhone)}</p>`:''}</div>${contact()}`);
+    }
+  }
+  rep("function route(){const u=new URL(location.href),hash=u.hash.slice(1);",bookingData.toString()+"\n"+showBookingLink.toString()+"\nfunction route(){const u=new URL(location.href),hash=u.hash.slice(1);");
+  const old="if(u.searchParams.has('b')){try{if(['g','gift','booking'].some(k=>u.searchParams.has(k)))throw Error('conflicting link');return booking(unpackBooking(decode(u.searchParams.get('b'))))}catch(e){console.warn('Invalid booking link',e);return invalidCustomerLink()}}";
+  rep(old,"if(u.searchParams.has('b')||u.searchParams.has('booking')){if(u.searchParams.has('g')||u.searchParams.has('gift'))return invalidCustomerLink();return showBookingLink(u.searchParams.get('b')||u.searchParams.get('booking')||hash)}");
+  rep("if(o.type==='booking')return booking(o)","if(o.type==='booking')return showBookingLink(token)");
+  rep("const url=fullBookingLink(o);return shortCache(url)||url","const url=fullBookingLink(o);return url");
+  rep("const u=new URL(location.href);u.hash='';u.search='';return u","const u=new URL('https://hlm2001-ai.github.io/sukra-sweet/');return u");
+  rep("if(test.name!==x.name||test.pickup!==x.pickup||test.delivery!==x.delivery||test.staffPhone!==x.staffPhone)","if(test.name!==x.name||test.pickup!==x.pickup||test.delivery!==x.delivery||test.staffPhone!==x.staffPhone)");
+  rep("يرجى طلب الرابط الكامل من سُكَّرة وإعادة فتحه.","تعذّر قراءة بيانات الرابط. افتحي الرابط الأصلي كاملًا، أو اطلبي من سُكَّرة إعادة إرساله.");
+  rep("V8 -->","V9 -->");
+  return html;
+})(html);document.open();document.write(html);document.close()}catch(e){console.error(e);document.getElementById('status').textContent='تعذّر تحميل الموقع. يرجى تحديث الصفحة.'}})();
 </script></body></html>
