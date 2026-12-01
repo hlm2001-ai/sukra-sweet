@@ -93,5 +93,70 @@ async function shortenGift(url){const cached=shortCache(url);if(cached)return ca
   rep("const hasGift=u.searchParams.has('gift'),hasBooking=u.searchParams.has('booking');","if(u.searchParams.has('g')){try{const a=decode(u.searchParams.get('g'));if(!Array.isArray(a)||a.length!==5||typeof a[1]!=='string'||typeof a[2]!=='string'||typeof a[3]!=='string'||![0,1].includes(a[0])||!Number.isInteger(a[4]))throw Error('invalid gift');return gift({type:'gift',lang:a[0]?'en':'ar',name:a[1],message:a[2],sender:a[3],track:a[4]})}catch{return invalidCustomerLink()}}const hasGift=u.searchParams.has('gift'),hasBooking=u.searchParams.has('booking');");
   rep("V6 -->","V7 -->");
   return html;
-})(html);document.open();document.write(html);document.close()}catch(e){console.error(e);document.getElementById('status').textContent='تعذّر تحميل الموقع. يرجى تحديث الصفحة.'}})();
+})(html);try{html=(function enhanceV8(html){
+  const rep=(a,b)=>{if(!html.includes(a))throw Error('V8 mismatch: '+a.slice(0,90));html=html.replace(a,()=>b)};
+  const soft=(a,b)=>{html=html.replace(a,()=>b)};
+  function fullBookingLink(o){
+    const u=base();
+    const pickup=Date.parse(o.pickup),delivery=Date.parse(o.delivery);
+    const keys=['title','thanks','countLabel','dayMessage','reviewTitle'];
+    const overrides=keys.map(k=>o[k]===undefined||o[k]===defaults.booking[k]?null:String(o[k]));
+    while(overrides.length&&overrides[overrides.length-1]===null)overrides.pop();
+    const a=[String(o.id||''),String(o.name||''),pickup/60000,delivery/60000,String(o.staff||''),String(o.staffPhone||''),String(o.occasion||''),overrides];
+    u.searchParams.set('b',encode(a));
+    return u.href;
+  }
+  function unpackBooking(a){
+    if(!Array.isArray(a)||a.length!==8||![0,1,4,5,6].every(i=>typeof a[i]==='string')||!a[0]||!a[1].trim()||!a[4].trim()||!a[5].trim()||!Number.isFinite(a[2])||!Number.isFinite(a[3])||a[3]<a[2]||!Array.isArray(a[7])||a[7].length>5||!a[7].every(x=>x===null||typeof x==='string'))throw Error('invalid booking');
+    const pickup=new Date(a[2]*60000).toISOString(),delivery=new Date(a[3]*60000).toISOString();
+    const o={...defaults.booking,type:'booking',id:a[0],name:a[1],event:pickup,pickup,delivery,staff:a[4],staffPhone:a[5],occasion:a[6]};
+    ['title','thanks','countLabel','dayMessage','reviewTitle'].forEach((k,i)=>{if(typeof a[7][i]==='string')o[k]=a[7][i]});
+    return o;
+  }
+  function bookingFormValues(get){
+    const fail=(k,msg)=>{const el=$('#f_'+k);if(el){el.setCustomValidity(msg);el.reportValidity();el.focus()}return null};
+    if(!get('name'))return fail('name','اكتبي اسم العميل.');
+    if(!get('staff'))return fail('staff','اكتبي اسم المسؤول عن التسليم.');
+    if(get('occasion')==='أخرى'&&!get('customOcc'))return fail('customOcc','اكتبي نوع المناسبة.');
+    let number=get('staffPhone').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[\s()-]/g,'');
+    if(/^\d{8}$/.test(number))number='+968'+number;
+    else if(/^968\d{8}$/.test(number))number='+'+number;
+    else if(/^00968\d{8}$/.test(number))number='+'+number.slice(2);
+    if(!/^\+968\d{8}$/.test(number))return fail('staffPhone','أدخلي رقمًا عمانيًا صحيحًا: 8 أرقام أو +968 متبوعًا بـ 8 أرقام.');
+    const p=get('pickup'),d=get('delivery');
+    const parse=x=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(x)?Date.parse(x+'+04:00'):NaN;
+    const pt=parse(p),dt=parse(d);
+    if(!Number.isFinite(pt))return fail('pickup','حددي تاريخ ووقت الاستلام الصحيحين.');
+    if(!Number.isFinite(dt))return fail('delivery','حددي تاريخ ووقت التسليم المتوقع الصحيحين.');
+    if(dt<pt)return fail('delivery','موعد التسليم المتوقع لا يمكن أن يكون قبل موعد الاستلام.');
+    return {pickup:new Date(pt).toISOString(),event:new Date(pt).toISOString(),delivery:new Date(dt).toISOString(),staffPhone:number};
+  }
+  rep('function localDate(x)',[fullBookingLink,unpackBooking,bookingFormValues].map(f=>f.toString()).join('\n')+'\nfunction localDate(x)');
+  rep("const link=o=>{if(o.type==='gift'){const url=fullGiftLink(o);return shortCache(url)||url}const u=base();u.searchParams.set('booking',encode(o));return u.href};","const link=o=>{if(o.type==='gift'){const url=fullGiftLink(o);return shortCache(url)||url}if(o.pickup&&o.delivery&&o.staffPhone&&Date.parse(o.delivery)>=Date.parse(o.pickup)){const url=fullBookingLink(o);return shortCache(url)||url}const u=base();u.searchParams.set('booking',encode(o));return u.href};");
+  rep("if(u.searchParams.has('g')){","if(u.searchParams.has('b')){try{if(['g','gift','booking'].some(k=>u.searchParams.has(k)))throw Error('conflicting link');return booking(unpackBooking(decode(u.searchParams.get('b'))))}catch(e){console.warn('Invalid booking link',e);return invalidCustomerLink()}}if(u.searchParams.has('g')){");
+  rep("['event','موعد المناسبة'],['pickup','موعد الاستلام']","['pickup','موعد الاستلام']");
+  soft('موعد المناسبة وتفاصيل العربة','موعد الاستلام وتفاصيل العربة');
+  soft('<div class="detail"><span>تاريخ المناسبة</span><b>${datefmt(o.event)}</b></div>','');
+  soft('<span>وقت الاستلام</span><b>${timefmt(o.pickup)}</b>','<span>موعد الاستلام</span><b>${datefmt(o.pickup)} · ${timefmt(o.pickup)}</b>');
+  soft('<span>وقت التسليم المتوقع</span><b>${timefmt(o.delivery)}</b>','<span>موعد التسليم المتوقع</span><b>${datefmt(o.delivery)} · ${timefmt(o.delivery)}</b>');
+  const dates=/for\(let k of \['event','pickup','delivery'(?:,'end')?\]\)\{let d=new Date\(get\(k\)\+'\+04:00'\);if\(isNaN\(d\)\)\{alert\('تحققي من المواعيد'\);return\}x\[k\]=d\.toISOString\(\)\}/;
+  if(!dates.test(html))throw Error('V8 dates missing');
+  html=html.replace(dates,()=>`const checked=bookingFormValues(get);if(!checked)return;Object.assign(x,checked);`);
+  rep("'staff','staffPhone','thanks'","'staff','thanks'");
+  rep("audio.pause();if(isGift)$('#listen').textContent",`if(!isGift){try{const test=unpackBooking(decode(new URL(fullBookingLink(x)).searchParams.get('b')));if(test.name!==x.name||test.pickup!==x.pickup||test.delivery!==x.delivery||test.staffPhone!==x.staffPhone)throw Error('roundtrip')}catch(e){console.error(e);alert('تعذّر إنشاء رابط صحيح. راجعي بيانات الحجز وحاولي مرة أخرى.');return}}audio.pause();if(isGift)$('#listen').textContent`);
+  rep("$('#form').onsubmit=e=>{e.preventDefault();","$('#form').addEventListener('input',()=>{for(const el of $('#form').querySelectorAll('input,select,textarea'))el.setCustomValidity('')});$('#form').onsubmit=e=>{e.preventDefault();$('#result').hidden=true;current=null;");
+  // Enable the existing optional URL shortener for bookings as well.
+  rep("${isGift?`<button type=\"button\" id=\"shorten\">اختصار الرابط جدًا</button>`:''}",'<button type="button" id="shorten">اختصار الرابط جدًا</button>');
+  rep("${isGift?`<p class=\"fieldhelp\">الاختصار اختياري عبر خدمة is.gd الخارجية، التي تحفظ الرابط الأصلي؛ لا تستخدميه للرسائل الخاصة أو الحساسة.</p>`:''}",'<p class="fieldhelp">الرابط جاهز ومضغوط. للاختصار الإضافي اختاري الزر؛ خدمة is.gd الخارجية تستقبل الرابط الأصلي، فلا تستخدميها للبيانات الحساسة.</p>');
+  rep("if(isGift){const sb=$('#shorten');","{const sb=$('#shorten');");
+  rep("سيتم إرسال رابط الإهداء وبياناته المشفرة ترميزيًا (وليست سرية) إلى خدمة is.gd. متابعة؟","سيتم إرسال رابط العميل ومحتواه القابل للقراءة إلى خدمة is.gd الخارجية. لا تستخدميها للمعلومات الخاصة أو الحساسة. متابعة؟");
+  rep("shortenGift(fullGiftLink(x))","shortenGift(isGift?fullGiftLink(x):fullBookingLink(x))");
+  // Add existing verified contact channels to the opened gift, without changing the initial envelope.
+  const c=/const contact=\(\)=>`<div class="contact">[\s\S]*?<\/div>`;/;
+  if(c.test(html))html=html.replace(c,()=>`const contact=()=>{const en=document.documentElement.lang==='en';return \`<div class="contact"><a href="https://wa.me/96877170773" target="_blank" rel="noopener">\${en?'WhatsApp':'واتساب سُكَّرة'}</a><a href="https://www.instagram.com/sukarasweet_/" target="_blank" rel="noopener">\${en?'Instagram':'إنستغرام'}</a></div>\`};`);
+  rep("Pause music')}</button>`:''}</section>`;","Pause music')}</button>`:''}${contact()}</section>`;");
+  rep('</style>',`.contact{display:flex!important;justify-content:center;align-items:stretch;gap:0;width:100%;max-width:460px;margin:22px auto;overflow:hidden}.contact a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:12px 7px;line-height:1.4}.gift-reading .contact{max-width:360px}.gift-reading{box-sizing:border-box;padding-bottom:24px}.details .detail b{overflow-wrap:anywhere;text-align:end}#result[hidden]{display:none!important}</style>`);
+  soft('V7 -->','V8 -->');
+  return html;
+})(html)}catch(e){console.error('Sukra V8 patch failed',e)}document.open();document.write(html);document.close()}catch(e){console.error(e);document.getElementById('status').textContent='تعذّر تحميل الموقع. يرجى تحديث الصفحة.'}})();
 </script></body></html>
