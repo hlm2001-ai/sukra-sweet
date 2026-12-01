@@ -196,6 +196,11 @@ async function shortenGift(url){const cached=shortCache(url);if(cached)return ca
   rep("if(test.name!==x.name||test.pickup!==x.pickup||test.delivery!==x.delivery||test.staffPhone!==x.staffPhone)","if(test.name!==x.name||test.pickup!==x.pickup||test.delivery!==x.delivery||test.staffPhone!==x.staffPhone)");
   rep("يرجى طلب الرابط الكامل من سُكَّرة وإعادة فتحه.","تعذّر قراءة بيانات الرابط. افتحي الرابط الأصلي كاملًا، أو اطلبي من سُكَّرة إعادة إرساله.");
   rep("V8 -->","V9 -->");
+  // V10: gift-only admin; retain legacy customer links and records for future restoration.
+  rep("function home(){set(`<div class=\"admin-home\"><h1>لوحة إدارة سُكَّرة</h1><img class=\"cart\" src=\"${assets.cart}\" alt=\"عربة سُكَّرة\"><button class=\"btn\" id=\"g\">إنشاء رابط هدية</button><button class=\"btn secondary\" id=\"b\">إنشاء رابط حجز العربة</button>${records().filter(x=>x.type==='booking'&&x.event&&new Date(x.event).toLocaleDateString('en-CA',{timeZone:'Asia/Muscat'})===new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Muscat'})).map(x=>`<p class=\"notice\">مناسبة اليوم: ${esc(x.name)} — ${timefmt(x.event)}</p>`).join('')}</div>`);$('#g').onclick=()=>admin('gift');$('#b').onclick=()=>admin('booking')}","function home(){set(`<div class=\"admin-home\"><h1>لوحة إدارة سُكَّرة</h1><img class=\"cart\" src=\"${assets.cart}\" alt=\"عربة سُكَّرة\"><button class=\"btn\" id=\"g\">إنشاء رابط هدية</button></div>`);$('#g').onclick=()=>admin('gift')}");
+  rep("function admin(tab='gift',existing=null){","function admin(tab='gift',existing=null){if(tab!=='gift')return home();");
+  rep("${due.length?`<div class=\"notice\">مناسبات اليوم: ${due.map(x=>esc(x.name||'عميل')+' — '+timefmt(x.event)).join('، ')}</div>`:''}",'');
+  rep("V9 -->","V10 -->");
   return html;
 })(html);document.open();document.write(html);document.close()}catch(e){console.error(e);document.getElementById('status').textContent='تعذّر تحميل الموقع. يرجى تحديث الصفحة.'}})();
 </script></body></html>
