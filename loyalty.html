@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقة ولاء سُكَّرة</title>
+<meta name="theme-color" content="#F3E6D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   الإعدادات — غيّريها حسب سُكَّرة
+   ========================================================= */
+:root{
+  --paper:#F8EFE3;     /* البيج */
+  --beige:#F1E3D1;
+  --maroon:#7A1F35;    /* العنابي */
+  --maroon-2:#9B3A50;
+  --rose:#C9808E;
+  --blush:#F3D9D6;
+  --gold:#B98B4E;
+  --leaf:#8DA27A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Tajawal",system-ui,sans-serif;
+  color:var(--maroon);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, #F6D9D9 0%, transparent 60%),
+    radial-gradient(50rem 30rem at 0% 110%, #EBD6C0 0%, transparent 60%),
+    #F3E6D8;
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 16px 40px;gap:18px;
+  -webkit-tap-highlight-color:transparent;
+}
+.top{text-align:center}
+.top .logo{font-family:"Aref Ruqaa",serif;font-size:44px;line-height:1;font-weight:700}
+.top .label{font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:13px;color:var(--maroon-2);margin-top:4px}
+.top .hello{margin-top:10px;font-size:17px;font-weight:500}
+
+/* ========== البطاقة (بحجم بطاقة البنك 85.6 × 53.98 مم) ========== */
+.scene{
+  --w:min(92vw,430px);
+  width:var(--w);height:calc(var(--w) * 0.6306);
+  perspective:1200px;cursor:pointer;
+}
+.card{
+  position:relative;width:100%;height:100%;
+  container-type:size;
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)));
+}
+.card.flipped{--flip:180deg}
+.face{
+  position:absolute;inset:0;border-radius:4cqw;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  /* إطار الطابع العنابي مع الثقوب */
+  background:
+    radial-gradient(circle, var(--paper) 0 .72cqw, transparent .78cqw) 0 0 / calc(100cqw / 31) calc(100cqh / 20),
+    linear-gradient(135deg, var(--maroon-2), var(--maroon));
+  box-shadow:0 1.5cqw 5cqw rgba(122,31,53,.28), 0 .4cqw 1cqw rgba(122,31,53,.18);
+}
+.back{transform:rotateY(180deg)}
+.face::after{ /* لمعة خفيفة */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) calc(var(--sheen,40%)), transparent calc(var(--sheen,40%) + 18%));
+  mix-blend-mode:soft-light;
+}
+.paper{
+  position:absolute;
+  inset:calc(100cqh / 20) calc(100cqw / 31);
+  border-radius:2.2cqw;
+  background:
+    radial-gradient(40cqw 25cqw at 80% 0%, rgba(243,217,214,.55), transparent 70%),
+    radial-gradient(40cqw 25cqw at 10% 100%, rgba(241,227,209,.9), transparent 70%),
+    var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:2.2cqw 7cqw 2.6cqw;
+}
+.paper::before{ /* خط داخلي ذهبي */
+  content:"";position:absolute;inset:1.3cqw;border-radius:1.6cqw;
+  border:.22cqw solid rgba(185,139,78,.55);pointer-events:none;
+}
+.corner{position:absolute;width:11cqw;height:11cqw;pointer-events:none}
+.corner.tr{top:.4cqw;right:.4cqw}
+.corner.tl{top:.4cqw;left:.4cqw;transform:scaleX(-1)}
+.corner.br{bottom:.4cqw;right:.4cqw;transform:scaleY(-1)}
+.corner.bl{bottom:.4cqw;left:.4cqw;transform:scale(-1,-1)}
+.spark{position:absolute;color:var(--gold);font-size:2.2cqw;line-height:1;pointer-events:none}
+
+.brand{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.brand .bow{width:8cqw;height:auto;margin-bottom:-.4cqw}
+.brand .ar{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:8.6cqw;line-height:1.05}
+.brand .en{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.3cqw;letter-spacing:.6cqw;color:var(--maroon-2);direction:ltr}
+
+.stamps{display:flex;gap:2.6cqw;position:relative;z-index:1}
+.slot{
+  position:relative;width:12cqw;height:12cqw;border-radius:50%;
+  background:var(--blush);
+  border:.42cqw solid var(--gold);
+  display:grid;place-items:center;
+}
+.slot::before{
+  content:"";position:absolute;inset:.85cqw;border-radius:50%;
+  border:.22cqw dashed var(--rose);
+}
+.slot .mini-bow{width:4cqw;opacity:.9;margin-top:-4.6cqw}
+.slot.gift{background:var(--maroon)}
+.slot.gift::before{border-color:rgba(248,239,227,.7)}
+.slot.gift .gtxt{position:absolute;color:var(--paper);font-weight:700;font-size:2.6cqw;line-height:1.1;text-align:center}
+.slot.gift .gtxt small{display:block;font-size:2cqw}
+.stamp{
+  position:absolute;inset:0;display:grid;place-items:center;
+  transform:rotate(var(--rot,0deg));
+  animation:press .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s);
+}
+.stamp svg{width:9.4cqw;height:9.4cqw;filter:url(#ink)}
+.slot.just{animation:thud .5s ease both;animation-delay:var(--d,0s)}
+@keyframes press{0%{opacity:0;transform:rotate(var(--rot)) scale(2.3)}55%{opacity:1;transform:rotate(var(--rot)) scale(.88)}100%{opacity:.93;transform:rotate(var(--rot)) scale(1)}}
+@keyframes thud{0%,40%{transform:scale(1)}60%{transform:scale(.93)}100%{transform:scale(1)}}
+
+.foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:2.6cqw;position:relative;z-index:1;gap:2cqw}
+.foot b{font-weight:700}
+.foot .muted{color:var(--maroon-2);opacity:.85}
+.foot .name{max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.expired-mark{
+  position:absolute;z-index:3;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-14deg);
+  border:.6cqw double var(--maroon);color:var(--maroon);
+  padding:1cqw 3cqw;border-radius:1.5cqw;font-weight:700;font-size:4.4cqw;
+  background:rgba(248,239,227,.82);letter-spacing:.2cqw;
+}
+
+/* الخلف */
+.back .paper{justify-content:center;gap:2.4cqw}
+.back h3{font-family:"Aref Ruqaa",serif;font-size:5.4cqw;font-weight:700;line-height:1}
+.rules{list-style:none;display:flex;flex-direction:column;gap:1.6cqw;font-size:3.1cqw;font-weight:500;position:relative;z-index:1}
+.rules li{display:flex;align-items:center;gap:1.6cqw}
+.rules li svg{width:3cqw;flex:none}
+.back .meta{font-size:2.3cqw;color:var(--maroon-2);display:flex;gap:3cqw;direction:rtl;position:relative;z-index:1}
+
+/* ========== تحت البطاقة ========== */
+.hint{font-size:13px;color:var(--maroon-2);opacity:.8;display:flex;align-items:center;gap:6px}
+.status{
+  width:min(92vw,430px);text-align:center;
+  background:rgba(248,239,227,.75);border:1px solid rgba(185,139,78,.35);
+  border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.7;
+  box-shadow:0 6px 20px rgba(122,31,53,.08);
+}
+.status .big{font-size:20px;font-weight:700}
+.bar{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.bar i{width:34px;height:7px;border-radius:9px;background:#EAD3CC}
+.bar i.on{background:var(--maroon)}
+.choices{display:flex;gap:10px;justify-content:center;margin:12px 0 8px;flex-wrap:wrap}
+.choice{
+  border:1.5px solid var(--maroon);background:transparent;color:var(--maroon);
+  font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;
+  transition:.2s;
+}
+.choice.sel{background:var(--maroon);color:var(--paper)}
+.small{font-size:13px;opacity:.8}
+.insta{font-family:"Cormorant Garamond",serif;font-size:16px;direction:ltr;color:var(--maroon-2);text-decoration:none}
+
+/* لوحة سُكَّرة (تظهر فقط مع ?admin) */
+.admin{width:min(92vw,430px);background:#fff8f0;border:1.5px dashed var(--rose);border-radius:18px;padding:16px;display:none;flex-direction:column;gap:10px}
+.admin.show{display:flex}
+.admin h4{font-size:17px}
+.admin label{font-size:14px;display:flex;flex-direction:column;gap:4px}
+.admin input,.admin select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid #e3c9bd;background:#fff;color:var(--maroon)}
+.admin .out{font-size:12px;direction:ltr;word-break:break-all;background:var(--beige);padding:10px;border-radius:10px}
+.admin .row{display:flex;gap:8px}
+.admin .btn{flex:1;font:inherit;font-weight:700;border:none;border-radius:12px;padding:11px;cursor:pointer;background:var(--maroon);color:var(--paper)}
+.admin .btn.alt{background:#25D366;color:#fff}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.stamp,.slot.just{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- فلتر الحبر للختم -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="holes"/>
+      <feComposite in="d" in2="holes" operator="in"/>
+    </filter>
+    <symbol id="bow" viewBox="0 0 40 26">
+      <path d="M20 11C14 3 3 1 3.5 8.5 4 15 14 14 20 11Z" fill="#E8A9B2" stroke="#B9637A" stroke-width="1.2"/>
+      <path d="M20 11C26 3 37 1 36.5 8.5 36 15 26 14 20 11Z" fill="#E8A9B2" stroke="#B9637A" stroke-width="1.2"/>
+      <path d="M19 12.5 13 24.5M21 12.5 27 24.5" stroke="#B9637A" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="20" cy="11.3" r="2.8" fill="#C97384"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 60 60">
+      <path d="M58 4C44 8 30 14 22 26 16 35 12 44 6 56" fill="none" stroke="#8DA27A" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="38" cy="14" rx="6" ry="2.6" transform="rotate(-25 38 14)" fill="#9DB28A"/>
+      <ellipse cx="22" cy="30" rx="5.5" ry="2.4" transform="rotate(-60 22 30)" fill="#9DB28A"/>
+      <ellipse cx="14" cy="44" rx="5" ry="2.2" transform="rotate(30 14 44)" fill="#9DB28A"/>
+      <g transform="translate(50 9)"><circle r="3.6" cx="0" cy="-3.6" fill="#EDB0BA"/><circle r="3.6" cx="3.4" cy="-1.1" fill="#EDB0BA"/><circle r="3.6" cx="2.1" cy="2.9" fill="#EDB0BA"/><circle r="3.6" cx="-2.1" cy="2.9" fill="#EDB0BA"/><circle r="3.6" cx="-3.4" cy="-1.1" fill="#EDB0BA"/><circle r="1.9" fill="#D9A55B"/></g>
+      <g transform="translate(29 21) scale(.75)"><circle r="3.6" cx="0" cy="-3.6" fill="#E59AA7"/><circle r="3.6" cx="3.4" cy="-1.1" fill="#E59AA7"/><circle r="3.6" cx="2.1" cy="2.9" fill="#E59AA7"/><circle r="3.6" cx="-2.1" cy="2.9" fill="#E59AA7"/><circle r="3.6" cx="-3.4" cy="-1.1" fill="#E59AA7"/><circle r="1.9" fill="#D9A55B"/></g>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 22">
+      <path d="M12 21C5 15.6 1 11.8 1 7 1 3.6 3.6 1 6.8 1c2.1 0 4 1.1 5.2 2.9C13.2 2.1 15.1 1 17.2 1 20.4 1 23 3.6 23 7c0 4.8-4 8.6-11 14Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="top">
+  <div class="logo">سُكَّرة</div>
+  <div class="label">LOYALTY CARD</div>
+  <div class="hello" id="hello">أهلاً بك 💗</div>
+</div>
+
+<div class="scene" id="scene" aria-label="بطاقة الولاء، اضغطي لقلبها" role="button" tabindex="0">
+  <div class="card" id="card">
+    <!-- الوجه الأمامي -->
+    <div class="face front">
+      <div class="paper">
+        <svg class="corner tr"><use href="#sprig"/></svg>
+        <svg class="corner tl"><use href="#sprig"/></svg>
+        <svg class="corner br"><use href="#sprig"/></svg>
+        <svg class="corner bl"><use href="#sprig"/></svg>
+        <span class="spark" style="top:24%;right:8%">✦</span>
+        <span class="spark" style="top:24%;left:8%">✦</span>
+
+        <div class="brand">
+          <svg class="bow" viewBox="0 0 40 26"><use href="#bow"/></svg>
+          <div class="ar">سُكَّرة</div>
+          <div class="en">SUKRA · LOYALTY CARD</div>
+        </div>
+
+        <div class="stamps" id="stamps"></div>
+
+        <div class="foot">
+          <div class="name"><span class="muted">الاسم:</span> <b id="fname">—</b></div>
+          <div><span class="muted">صالحة حتى:</span> <b id="fexp">—</b></div>
+        </div>
+      </div>
+      <div class="expired-mark" id="expired" hidden>منتهية الصلاحية</div>
+    </div>
+
+    <!-- الوجه الخلفي -->
+    <div class="face back">
+      <div class="paper">
+        <svg class="corner tr"><use href="#sprig"/></svg>
+        <svg class="corner tl"><use href="#sprig"/></svg>
+        <svg class="corner br"><use href="#sprig"/></svg>
+        <svg class="corner bl"><use href="#sprig"/></svg>
+        <h3>طريقة جمع الأختام</h3>
+        <ul class="rules">
+          <li><svg viewBox="0 0 24 22" fill="#7A1F35"><use href="#heart"/></svg>كل حجز للعربة = ختم واحد</li>
+          <li><svg viewBox="0 0 24 22" fill="#7A1F35"><use href="#heart"/></svg>٥ أختام = خصم ٥ ريال أو هدية من سُكَّرة</li>
+          <li><svg viewBox="0 0 24 22" fill="#7A1F35"><use href="#heart"/></svg>صلاحية البطاقة سنة من تاريخ الإصدار</li>
+        </ul>
+        <div class="meta"><span>رقم البطاقة: <b id="bid">—</b></span><span>تاريخ الإصدار: <b id="bissue">—</b></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hint">↻ اضغطي على البطاقة لتشوفي الخلف</div>
+
+<div class="status" id="status"></div>
+
+<button class="choice" id="refresh" hidden>↻ حدّثي بطاقتي</button>
+
+<a class="insta" id="insta" target="_blank" rel="noopener"></a>
+
+<!-- لوحة سُكَّرة لإصدار الروابط: افتحي الصفحة مع ?admin -->
+<div class="admin" id="admin">
+  <h4>🎀 لوحة سُكَّرة — رابط بطاقة زبونة</h4>
+  <div class="small">١) أضيفي الزبونة في الجدول أول ٢) اكتبي رقم بطاقتها هنا ٣) أرسلي لها الرابط مرة وحدة بس</div>
+  <label>رقم البطاقة (مثل ما هو في الجدول) <input id="aId" placeholder="S-001" autocapitalize="characters"></label>
+  <div class="out" id="aOut"></div>
+  <div class="row">
+    <button class="btn" id="aCopy">نسخ الرابط</button>
+    <button class="btn alt" id="aWa">إرسال واتساب</button>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* =========================================================
+   إعدادات سُكَّرة
+   ========================================================= */
+const CONFIG = {
+  instagram: "sukarasweet_",  // حساب انستقرام سُكَّرة (بدون @)
+  /* جدول "ولاء سُكَّرة" في Google Sheets
+     لازم يكون الجدول مشارك: "أي شخص لديه الرابط ← عارض"
+     الأعمدة بالترتيب: رقم البطاقة | الاسم | عدد الأختام | تاريخ الإصدار (2026-12-07)
+     ورابط كل زبونة: loyalty.html?id=S-001 */
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/169w0dHwsVv7QS3rbTLvm1TEiRaHgMkxBIIoUx8ZQ79M/gviz/tq?tqx=out:csv&gid=0"
+};
+const MAX = 5;
+
+/* ---------- أدوات ---------- */
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const fmt = d => `${AR(d.getDate())} ${MONTHS[d.getMonth()]} ${AR(d.getFullYear())}`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const toLatin = s => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+function parseDate(s){
+  s = toLatin(s).trim();
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s);           // 2026-12-06
+  if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/.exec(s);               // 06/12/2026
+  if (m){ let a = +m[1], b = +m[2];
+    if (b > 12 && a <= 12) [a, b] = [b, a];                          // 12/25/2026 (أمريكي)
+    return new Date(+m[3], b-1, a); }
+  return null;
+}
+
+/* ---------- رسم البطاقة ---------- */
+let celebrated = false;
+function render({name, stamps, date, id, invalid, demo}){
+  stamps = Math.max(0, Math.min(MAX, parseInt(stamps,10) || 0));
+  const issue = parseDate(date) || new Date();
+  const exp = new Date(issue); exp.setFullYear(exp.getFullYear() + 1);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const expired = !invalid && today > exp;
+
+  $("fname").textContent = name || "—";
+  $("fexp").textContent = fmt(exp);
+  $("bissue").textContent = fmt(issue);
+  $("bid").textContent = id || "—";
+  $("hello").textContent = name ? `أهلاً ${name} 💗` : "أهلاً بك 💗";
+  $("expired").hidden = !expired;
+
+  // الخانات
+  const wrap = $("stamps"); wrap.innerHTML = "";
+  const shown = invalid ? 0 : stamps;
+  for (let i = 0; i < MAX; i++){
+    const slot = document.createElement("div");
+    const isGift = i === MAX - 1;
+    slot.className = "slot" + (isGift ? " gift" : "");
+    if (isGift) slot.innerHTML = `<div class="gtxt">هدية<small>♡</small></div>`;
+    else slot.innerHTML = `<svg class="mini-bow" viewBox="0 0 40 26"><use href="#bow"/></svg>`;
+    if (i < shown){
+      const d = (0.35 + i * 0.32) + "s";
+      const rot = ((i * 37) % 30 - 15) + "deg";
+      const color = isGift ? "#E7C48F" : "#7A1F35";
+      slot.classList.add("just"); slot.style.setProperty("--d", d);
+      slot.insertAdjacentHTML("beforeend",
+        `<div class="stamp" style="--d:${d};--rot:${rot}">
+           <svg viewBox="-2 -2 28 26"><use href="#heart" fill="${color}"/>
+             <path d="M12 16.5C8 13.4 5.6 11.2 5.6 8.4" fill="none" stroke="rgba(248,239,227,.55)" stroke-width="1.1" stroke-linecap="round"/>
+           </svg></div>`);
+      if (isGift) slot.querySelector(".gtxt").style.opacity = ".35";
+    }
+    wrap.appendChild(slot);
+  }
+
+  // الرسالة تحت البطاقة
+  const bar = Array.from({length:MAX}, (_,i) => `<i class="${i < shown ? "on" : ""}"></i>`).join("");
+  let html;
+  if (invalid){
+    html = `<div class="big">ما لقينا هالبطاقة 🥺</div>تواصلي مع سُكَّرة عشان تتأكد من رابط بطاقتك.`;
+  } else if (expired){
+    html = `<div class="big">انتهت صلاحية البطاقة</div>شكراً على سنة حلوة مع سُكَّرة 💗 اطلبي بطاقة جديدة في حجزك الجاي.`;
+  } else if (stamps >= MAX){
+    html = `<div class="big">مبروك! 🎉 كمّلتي ٥ أختام</div>
+      اختاري هديتك:
+      <div class="choices">
+        <button class="choice" data-c="خصم ٥ ريال">خصم ٥ ريال</button>
+        <button class="choice" data-c="هدية من سُكَّرة">🎁 هدية من سُكَّرة</button>
+      </div>
+      <div class="small">أظهري هذه الصفحة لسُكَّرة في حجزك القادم</div>`;
+  } else if (stamps === 0){
+    html = `<div class="big">بطاقتك جاهزة 💗</div>أول حجز للعربة = أول ختم<div class="bar">${bar}</div>`;
+  } else {
+    const left = MAX - stamps;
+    html = `<div class="big">عندك ${AR(stamps)} من ${AR(MAX)} أختام</div>
+      باقي لك ${left === 1 ? "حجز واحد" : left === 2 ? "حجزين" : AR(left) + " حجوزات"} على هديتك 🎁
+      <div class="bar">${bar}</div>`;
+  }
+  if (demo) html += `<div class="small" style="margin-top:8px">هذا مثال للبطاقة ✨</div>`;
+  $("status").innerHTML = html;
+  $("status").querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    $("status").querySelectorAll(".choice").forEach(x => x.classList.toggle("sel", x === b));
+  });
+
+  if (!invalid && !expired && stamps >= MAX && !celebrated){
+    celebrated = true;
+    setTimeout(confetti, 350 + MAX * 320);
+  }
+}
+
+/* ---------- قلب البطاقة + ميلان ---------- */
+const scene = $("scene"), card = $("card");
+const flip = () => card.classList.toggle("flipped");
+scene.addEventListener("click", flip);
+scene.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); }});
+scene.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const r = scene.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  card.style.setProperty("--ry", (x * 14) + "deg");
+  card.style.setProperty("--rx", (-y * 10) + "deg");
+  card.style.setProperty("--sheen", (30 + x * 60) + "%");
+});
+scene.addEventListener("pointerleave", () => { card.style.setProperty("--ry","0deg"); card.style.setProperty("--rx","0deg"); });
+
+/* ---------- احتفال ---------- */
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("confetti"), ctx = c.getContext("2d");
+  const dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const colors = ["#7A1F35","#C9808E","#E8A9B2","#B98B4E","#F3D9D6"];
+  const bits = Array.from({length:110}, () => ({
+    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5,
+    s: 6 + Math.random() * 9, vy: 1.6 + Math.random() * 2.6, vx: -1 + Math.random() * 2,
+    r: Math.random() * 6, vr: -.08 + Math.random() * .16, c: colors[Math.random() * colors.length | 0],
+    heart: Math.random() < .55
+  }));
+  const heart = (s) => { ctx.beginPath(); ctx.moveTo(0, s*.3);
+    ctx.bezierCurveTo(0, 0, -s*.5, 0, -s*.5, s*.3); ctx.bezierCurveTo(-s*.5, s*.6, 0, s*.8, 0, s);
+    ctx.bezierCurveTo(0, s*.8, s*.5, s*.6, s*.5, s*.3); ctx.bezierCurveTo(s*.5, 0, 0, 0, 0, s*.3); ctx.fill(); };
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    bits.forEach(b => {
+      b.y += b.vy; b.x += b.vx + Math.sin((t + b.r * 500) / 400) * .6; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+      if (b.heart) heart(b.s); else ctx.fillRect(-b.s/2, -b.s/4, b.s, b.s/2);
+      ctx.restore();
+    });
+    if (t - t0 < 4200) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+
+/* ---------- قراءة بيانات الزبونة ---------- */
+const P = new URLSearchParams(location.search);
+
+async function fromSheet(id){
+  const url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+  const txt = await (await fetch(url, {cache:"no-store"})).text();
+  const row = parseCSV(txt).find(r => (r[0]||"").trim().toLowerCase() === id.trim().toLowerCase());
+  if (!row) return {invalid:true, id};
+  return {id: row[0].trim(), name: (row[1]||"").trim(), stamps: toLatin(row[2]).trim(), date: row[3]};
+}
+function parseCSV(t){
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){ if (c === '"'){ if (t[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r"){ if (c === "\r" && t[i+1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if (cur || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+
+let lastStamps = null;
+async function load(){
+  const id = P.get("id");
+  if (!CONFIG.sheetCsvUrl || !id){
+    render({name:"مريم", stamps:3, date:iso(new Date()), id:"S-001", demo:true});
+    return;
+  }
+  $("refresh").hidden = false;
+  if (lastStamps === null) $("status").innerHTML = "لحظة… نجيب بطاقتك 💗";
+  try {
+    const d = await fromSheet(id);
+    const s = parseInt(d.stamps, 10) || 0;
+    if (lastStamps !== null && s > lastStamps) celebrated = false; // ختم جديد = حركة جديدة
+    if (lastStamps === null || s !== lastStamps || d.invalid) render(d);
+    lastStamps = d.invalid ? null : s;
+  } catch {
+    $("status").innerHTML = `<div class="big">ما قدرنا نجيب البطاقة 🥺</div>تأكدي من الإنترنت وحدّثي الصفحة.`;
+  }
+}
+
+async function init(){
+  if (CONFIG.instagram){ $("insta").textContent = "@" + CONFIG.instagram; $("insta").href = "https://instagram.com/" + CONFIG.instagram; }
+  $("refresh").onclick = async () => {
+    $("refresh").textContent = "لحظة…"; await load(); $("refresh").textContent = "↻ حدّثي بطاقتي";
+  };
+  await load();
+  // تحديث تلقائي لما ترجع الزبونة للصفحة
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  if (P.has("admin")) setupAdmin();
+}
+
+/* ---------- لوحة سُكَّرة ---------- */
+function setupAdmin(){
+  $("admin").classList.add("show");
+  const build = () => {
+    const id = $("aId").value.trim().toUpperCase();
+    const url = new URL(location.pathname, location.origin);
+    if (id) url.searchParams.set("id", id);
+    $("aOut").textContent = id ? url.toString() : "اكتبي رقم البطاقة فوق ☝️";
+    return {url:url.toString(), id};
+  };
+  $("aId").addEventListener("input", build);
+  build();
+  $("aCopy").onclick = async () => {
+    const {url, id} = build(); if (!id) return;
+    try { await navigator.clipboard.writeText(url); $("aCopy").textContent = "تم النسخ ✓"; }
+    catch { $("aCopy").textContent = "انسخيه من فوق"; }
+    setTimeout(() => $("aCopy").textContent = "نسخ الرابط", 1600);
+  };
+  $("aWa").onclick = () => {
+    const {url, id} = build(); if (!id) return;
+    const msg = `أهلاً 💗\nهذي بطاقة ولاء سُكَّرة حقتك 🎀\nكل حجز للعربة = ختم، وبعد ٥ أختام لك خصم ٥ ريال أو هدية!\nاحفظي الرابط، وكل ما تحدّثينه تشوفين أختامك الجديدة:\n${url}`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  };
+}
+
+init();
+</script>
+</body>
+</html>
