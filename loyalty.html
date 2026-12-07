@@ -163,23 +163,21 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .track i.on{filter:none;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
 @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 .choices{display:flex;gap:10px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
-.btn{position:relative;overflow:hidden;font:inherit;font-weight:600;color:#fff7ef;border:0;cursor:pointer;
-  background:linear-gradient(160deg,#82343a,#4f1a1e 70%);border-radius:999px;padding:11px 22px;
-  box-shadow:0 1px 0 #ffffff40 inset,0 -3px 0 #2a0b0e inset,0 5px 0 #2f0d10,0 14px 24px -6px #4a161ba6;transform:translateY(-3px);transition:transform .18s,box-shadow .18s}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);animation:btnShine 4.5s 1.5s infinite}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #ffffff40 inset,0 -2px 0 #2a0b0e inset,0 1px 0 #2f0d10,0 6px 12px -4px #4a161ba6}
-.btn.ghost{background:#fff8f0c0;color:var(--maroon);box-shadow:0 4px 0 #c9a98f,0 10px 20px -8px #5a2a1c40;border:1px solid #c9a98f}
-.btn.ghost::after{display:none}
-.btn.sel{background:linear-gradient(160deg,#c99a52,#8a6128)}
+.btn{position:relative;overflow:hidden;font:inherit;font-family:var(--font);font-weight:400;color:#5c2328;border:0;cursor:pointer;
+  background:linear-gradient(160deg,#fbd3dc,#ef9fb3 70%);border-radius:999px;padding:11px 22px;
+  box-shadow:0 1px 0 #ffffff99 inset,0 -3px 0 #d97c95 inset,0 5px 0 #c66a84,0 14px 24px -6px #c66a8499;transform:translateY(-3px);transition:transform .18s,box-shadow .18s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff80 50%,transparent 65%);transform:translateX(-120%);animation:btnShine 4.5s 1.5s infinite}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #ffffff99 inset,0 -2px 0 #d97c95 inset,0 1px 0 #c66a84,0 6px 12px -4px #c66a8499}
+.btn.sel{background:linear-gradient(160deg,#e48aa2,#c45f7c);color:#fff}
 @keyframes btnShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .small{font-size:13px;color:#8a5a55}
 .contact{display:flex;gap:12px;width:min(92vw,400px);justify-content:center}
-.cbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 14px;border-radius:18px;text-decoration:none;color:#fff6e8;
-  background:linear-gradient(160deg,#82343a,#4f1a1e 70%);box-shadow:0 1px 0 #ffffff33 inset,0 -3px 0 #2a0b0e inset,0 5px 0 #2f0d10,0 14px 22px -8px #4a161b90;
+.cbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 14px;border-radius:18px;text-decoration:none;color:#5c2328;
+  background:linear-gradient(160deg,#fbd3dc,#ef9fb3 70%);box-shadow:0 1px 0 #ffffff99 inset,0 -3px 0 #d97c95 inset,0 5px 0 #c66a84,0 14px 22px -8px #c66a8499;
   transform:translateY(-3px);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
-.cbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff33 50%,transparent 65%);transform:translateX(-120%);animation:btnShine 5s 2s infinite}
-.cbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #ffffff33 inset,0 1px 0 #2f0d10}
-.cbtn svg{width:26px;height:26px;flex:none;color:#f3dca4}
+.cbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff80 50%,transparent 65%);transform:translateX(-120%);animation:btnShine 5s 2s infinite}
+.cbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #ffffff99 inset,0 1px 0 #c66a84}
+.cbtn svg{width:26px;height:26px;flex:none;color:#5c2328}
 .cbtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;font-family:var(--font)}
 .cbtn b{font-weight:400;font-size:15px}
 .cbtn small{font-family:var(--latin);font-size:13px;opacity:.85;direction:ltr;letter-spacing:.03em}
@@ -193,7 +191,16 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .admin input{font:inherit;padding:10px 12px;border-radius:14px;border:1px solid #dcc6b4;background:#fffcf8;color:var(--maroon)}
 .admin .out{font-size:12px;direction:ltr;word-break:break-all;background:#f3e7d8;padding:10px;border-radius:10px;text-align:left}
 .admin .row{display:flex;gap:8px}.admin .row .btn{flex:1;padding:11px 10px}
-.admin .wa{background:linear-gradient(160deg,#36c56b,#1e8d47)}
+.status:empty{display:none}
+.admin .list{display:flex;flex-direction:column;gap:8px}
+.admin .cust{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid #f0d3da}
+.admin .cust .nm{flex:1;line-height:1.3}
+.admin .cust .nm b{display:block;font-weight:400;font-size:16px;color:#5c2328}
+.admin .cust .nm small{font-size:12px;color:#8a5a55}
+.admin .cust .btn{padding:8px 13px;font-size:14px}
+.admin .next{background:#fdeef2;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.8;color:#5c2328}
+.admin .next b{font-family:var(--latin);font-size:16px;direction:ltr;display:inline-block}
+.admin a.btn{text-decoration:none;text-align:center;display:block}
 
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){.slot .cake,.twk,.logo3d b,.sk-box,.sk-pc,.pearl3d{animation:none}}
@@ -280,7 +287,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 
   <div class="status" id="status"></div>
 
-  <button class="btn ghost" id="refresh" hidden>↻ حدّثي بطاقتي</button>
+  <button class="btn" id="refresh" hidden>↻ حدّثي بطاقتي</button>
 
   <div class="contact">
     <a class="cbtn" id="ig" target="_blank" rel="noopener">
@@ -295,13 +302,11 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 
   <div class="admin" id="admin">
     <h4>لوحة سُكَّرة <span class="hwrap"><i class="ico h"></i><svg class="s"><use href="#spk"/></svg><svg class="s s2"><use href="#spk"/></svg></span></h4>
-    <div class="small">١) أضيفي الزبونة في الجدول ٢) اكتبي رقم بطاقتها هنا ٣) أرسلي لها الرابط مرة وحدة بس</div>
-    <label>رقم البطاقة (مثل ما هو في الجدول) <input id="aId" placeholder="S-001" autocapitalize="characters"></label>
-    <div class="out" id="aOut"></div>
-    <div class="row">
-      <button class="btn" id="aCopy">نسخ الرابط</button>
-      <button class="btn wa" id="aWa">إرسال واتساب</button>
-    </div>
+    <div class="next" id="aNext"></div>
+    <a class="btn" id="aSheet" target="_blank" rel="noopener">افتحي جدول الزبونات</a>
+    <div class="small">الزبونات (اضغطي واتساب عشان ترسلين لها بطاقتها):</div>
+    <div class="list" id="aList">لحظة…</div>
+    <button class="btn" id="aReload">↻ حدّثي القائمة</button>
   </div>
 
   <div class="foot">SUKRA SWEET · SINCE 2022</div>
@@ -373,7 +378,7 @@ function render(d){
   }
 
   const track = Array.from({length:MAX}, (_,i) => `<i class="${i < shown ? "on" : ""}" style="--d:${(0.2+i*0.38).toFixed(2)}s"></i>`).join("");
-  const who = (name && !invalid) ? `<div class="who"><span>الاسم: <b>${esc(name)}</b></span><span>صالحة حتى: <b>${fmt(exp)}</b></span></div>` : "";
+  const who = "" && (name && !invalid) ? `<div class="who"><span>الاسم: <b>${esc(name)}</b></span><span>صالحة حتى: <b>${fmt(exp)}</b></span></div>` : "";
   let html;
   if (invalid){
     html = `<div class="big">ما لقينا هالبطاقة</div>تواصلي مع سُكَّرة عشان تتأكد من رابط بطاقتك.`;
@@ -381,16 +386,11 @@ function render(d){
     html = `${who}<div class="big">انتهت صلاحية البطاقة</div>شكراً على سنة حلوة مع سُكَّرة ${HEART} اطلبي بطاقة جديدة في حجزك الجاي.`;
   } else if (stamps >= MAX){
     html = `${who}<div class="big">مبروك! كمّلتي ٥ أختام ${HEART}</div>اختاري هديتك:
-      <div class="choices"><button class="btn ghost choice">خصم ٥ ريال</button><button class="btn ghost choice">${GIFT} هدية من سُكَّرة</button></div>
+      <div class="choices"><button class="btn choice">خصم ٥ ريال</button><button class="btn choice">${GIFT} هدية من سُكَّرة</button></div>
       <div class="small">أظهري هذه الصفحة لسُكَّرة في حجزك القادم</div>`;
-  } else if (stamps === 0){
-    html = `${who}<div class="big">بطاقتك جاهزة ${HEART}</div>أول حجز للعربة = أول ختم<div class="track">${track}</div>`;
   } else {
-    const left = MAX - stamps;
-    html = `${who}<div class="big">عندك ${AR(stamps)} من ${AR(MAX)} أختام</div>
-      باقي لك ${left === 1 ? "حجز واحد" : left === 2 ? "حجزين" : AR(left) + " حجوزات"} على هديتك ${GIFT}<div class="track">${track}</div>`;
+    html = "";
   }
-  if (demo) html += `<div class="small" style="margin-top:6px">هذا مثال للبطاقة ${SPK}</div>`;
   $("status").innerHTML = html;
   $("status").querySelectorAll(".choice").forEach(b => b.onclick = () =>
     $("status").querySelectorAll(".choice").forEach(x => x.classList.toggle("sel", x === b)));
@@ -549,26 +549,38 @@ async function load(){
 }
 
 /* ---------- admin ---------- */
-function setupAdmin(){
+const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/169w0dHwsVv7QS3rbTLvm1TEiRaHgMkxBIIoUx8ZQ79M/edit";
+function cardUrl(id){ const u = new URL(location.pathname, location.origin); u.searchParams.set("id", id); return u.toString(); }
+async function setupAdmin(){
   $("admin").classList.add("show");
-  const build = () => {
-    const id = $("aId").value.trim().toUpperCase();
-    const url = new URL(location.pathname, location.origin);
-    if (id) url.searchParams.set("id", id);
-    $("aOut").textContent = id ? url.toString() : "اكتبي رقم البطاقة فوق";
-    return {url:url.toString(), id};
+  $("aSheet").href = SHEET_EDIT;
+  const fill = async () => {
+    $("aList").textContent = "لحظة…";
+    try {
+      const url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const rows = parseCSV(await (await fetch(url, {cache:"no-store"})).text())
+        .filter(r => /^[A-Za-z]+-?\d+$/.test((r[0]||"").trim()));
+      let maxN = 0;
+      rows.forEach(r => { const n = parseInt(r[0].replace(/\D/g,""), 10); if (n > maxN) maxN = n; });
+      const next = "S-" + String(maxN + 1).padStart(3, "0");
+      $("aNext").innerHTML = `زبونة جديدة؟ افتحي الجدول واكتبي في أول سطر فاضي:<br>رقم البطاقة <b>${next}</b> ← الاسم ← <b>0</b> ← تاريخ اليوم <b>${iso(new Date())}</b><br>وبعدين ارجعي هنا واضغطي "حدّثي القائمة".`;
+      $("aList").innerHTML = rows.length ? rows.map(r => {
+        const id = r[0].trim(), nm = esc((r[1]||"").trim() || "—"), st = toLatin(r[2]).trim() || "0";
+        return `<div class="cust"><div class="nm"><b>${nm}</b><small>${AR(st)} من ${AR(MAX)} أختام · <bdi dir="ltr">${esc(id)}</bdi></small></div>
+          <button class="btn" data-copy="${esc(id)}">نسخ</button><button class="btn" data-wa="${esc(id)}" data-name="${nm}">واتساب</button></div>`;
+      }).join("") : "ما في زبونات في الجدول للحين.";
+      $("aList").querySelectorAll("[data-wa]").forEach(b => b.onclick = () => {
+        const msg = `أهلاً ${b.dataset.name} 💗\nهذي بطاقة ولاء سُكَّرة حقتك 🎀\nكل حجز للعربة = ختم، وبعد ٥ أختام لك خصم ٥ ريال أو هدية!\nاحفظي الرابط، وكل ما تفتحينه تشوفين أختامك الجديدة:\n${cardUrl(b.dataset.wa)}`;
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      });
+      $("aList").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+        try { await navigator.clipboard.writeText(cardUrl(b.dataset.copy)); b.textContent = "تم ✓"; } catch { prompt("انسخي الرابط:", cardUrl(b.dataset.copy)); }
+        setTimeout(() => b.textContent = "نسخ", 1500);
+      });
+    } catch { $("aList").textContent = "ما قدرنا نقرا الجدول، تأكدي من الإنترنت."; }
   };
-  $("aId").addEventListener("input", build); build();
-  $("aCopy").onclick = async () => {
-    const {url, id} = build(); if (!id) return;
-    try { await navigator.clipboard.writeText(url); $("aCopy").textContent = "تم النسخ ✓"; } catch { $("aCopy").textContent = "انسخيه من فوق"; }
-    setTimeout(() => $("aCopy").textContent = "نسخ الرابط", 1600);
-  };
-  $("aWa").onclick = () => {
-    const {url, id} = build(); if (!id) return;
-    const msg = `أهلاً 💗\nهذي بطاقة ولاء سُكَّرة حقتك 🎀\nكل حجز للعربة = ختم، وبعد ٥ أختام لك خصم ٥ ريال أو هدية!\nاحفظي الرابط، وكل ما تحدّثينه تشوفين أختامك الجديدة:\n${url}`;
-    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-  };
+  $("aReload").onclick = fill;
+  fill();
 }
 
 (async function init(){
