@@ -563,7 +563,7 @@ async function setupAdmin(){
       let maxN = 0;
       rows.forEach(r => { const n = parseInt(r[0].replace(/\D/g,""), 10); if (n > maxN) maxN = n; });
       const next = "S-" + String(maxN + 1).padStart(3, "0");
-      $("aNext").innerHTML = `زبونة جديدة؟ افتحي الجدول واكتبي في أول سطر فاضي:<br>رقم البطاقة <b>${next}</b> ← الاسم ← <b>0</b> ← تاريخ اليوم <b>${iso(new Date())}</b><br>وبعدين ارجعي هنا واضغطي "حدّثي القائمة".`;
+      $("aNext").innerHTML = `زبونة جديدة؟ افتحي الجدول واكتبي في أول سطر فاضي:<br>رقم البطاقة <b>${next}</b> ← الاسم ← <b>0</b><br>والتاريخ يطلع لحاله. وبعدين ارجعي هنا واضغطي "حدّثي القائمة".`;
       $("aList").innerHTML = rows.length ? rows.map(r => {
         const id = r[0].trim(), nm = esc((r[1]||"").trim() || "—"), st = toLatin(r[2]).trim() || "0";
         return `<div class="cust"><div class="nm"><b>${nm}</b><small>${AR(st)} من ${AR(MAX)} أختام · <bdi dir="ltr">${esc(id)}</bdi></small></div>
