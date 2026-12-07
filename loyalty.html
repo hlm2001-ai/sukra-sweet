@@ -192,6 +192,25 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .admin .out{font-size:12px;direction:ltr;word-break:break-all;background:#f3e7d8;padding:10px;border-radius:10px;text-align:left}
 .admin .row{display:flex;gap:8px}.admin .row .btn{flex:1;padding:11px 10px}
 .status:empty{display:none}
+.slot.final{z-index:2}
+.slot.final .cake{width:100%;height:100%;animation:pressBig 1.1s cubic-bezier(.2,1.4,.35,1) both,finalFloat 2.8s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + 1.1s);filter:drop-shadow(0 0 1.6cqw #ffe2a8) drop-shadow(0 .9cqw .8cqw #5c232866)}
+.slot.final .rays{position:absolute;inset:-34%;border-radius:50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,#e3b46acc 0deg 5deg,transparent 5deg 15deg,#fff1cfaa 15deg 19deg,transparent 19deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 38%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 38%,transparent 70%);
+  animation:raysIn .8s ease-out forwards,spin 9s linear infinite;animation-delay:calc(var(--d,0s) + .5s),calc(var(--d,0s) + .5s)}
+.slot.final .halo{position:absolute;inset:-6%;border-radius:50%;opacity:0;box-shadow:0 0 0 .55cqw #e3b46a,0 0 4cqw 1.4cqw #f0c070aa;animation:halo 2.2s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .8s)}
+.slot.final .burst i{width:2.2cqw;height:2.2cqw;margin:-1.1cqw}
+.slot.final .glitter i{position:absolute;width:1.4cqw;height:1.4cqw;margin:-.7cqw;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffe7b0 50%,transparent 72%);
+  left:var(--x);top:var(--y);opacity:0;animation:glit 1.8s ease-in-out infinite;animation-delay:calc(var(--d,0s) + 1s + var(--g))}
+@keyframes pressBig{0%{opacity:0;transform:translate(-50%,-52%) rotate(var(--rot)) scale(3.4)}50%{opacity:1;transform:translate(-50%,-52%) rotate(var(--rot)) scale(.8)}75%{transform:translate(-50%,-52%) rotate(var(--rot)) scale(1.12)}100%{opacity:1;transform:translate(-50%,-52%) rotate(var(--rot)) scale(1)}}
+@keyframes finalFloat{0%,100%{transform:translate(-50%,-52%) rotate(var(--rot)) scale(1)}50%{transform:translate(-50%,-56%) rotate(calc(var(--rot) * -1)) scale(1.06)}}
+@keyframes raysIn{to{opacity:.9}}
+@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes glit{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.reveal{display:none;align-items:center;gap:8px;font-size:17px;padding:13px 26px;animation:revealPulse 1.6s ease-in-out infinite}
+.reveal.show{display:inline-flex}
+@keyframes revealPulse{0%,100%{transform:translateY(-3px) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}
 .panel-mode .stage,.panel-mode .offer,.panel-mode .hint,.panel-mode .contact,.panel-mode #status,.panel-mode #refresh,.panel-mode .sub{display:none!important}
 .panel-mode main{padding-top:40px}
 .admin .list{display:flex;flex-direction:column;gap:8px}
@@ -283,6 +302,8 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
     </div>
   </div>
 
+  <button class="btn reveal" id="reveal"></button>
+
   <div class="offer"><i></i><span>٥ أختام = خصم ٥ ريالات أو هدية</span><i></i></div>
 
   <div class="hint">اسحبي البطاقة لتحريكها <svg class="ico" style="width:.8em;height:.8em"><use href="#spk"/></svg> واضغطي عليها لقلبها</div>
@@ -362,14 +383,30 @@ function render(d){
   $("expired").hidden = !expired;
   $("giftLabel").classList.toggle("dim", shown >= MAX);
 
-  const slots = $("slots"); slots.innerHTML = "";
-  for (let i = 0; i < shown; i++){
-    const [x, y] = SLOTS[i];
-    const delay = (0.2 + i*0.38).toFixed(2) + "s";
-    const rot = [-8, 6, -4, 9, -6][i] + "deg";
-    const sparks = Array.from({length:8}, (_,k) => `<i style="--a:${k*45 + 20}deg"></i>`).join("");
-    slots.insertAdjacentHTML("beforeend",
-      `<div class="slot" style="right:${100-x}%;top:${y}%;--d:${delay};--rot:${rot}"><div class="ring"></div><div class="burst">${sparks}</div><div class="cake"></div></div>`);
+  // stamps already seen show at once; new ones wait for the customer to tap (so music can play)
+  let seenBefore = null;
+  if (id && !demo && !invalid){ try { const v = localStorage.getItem("skSeen:" + id); seenBefore = v === null ? null : parseInt(v, 10); } catch {} }
+  const first = seenBefore === null ? 0 : Math.min(seenBefore, shown);
+  const fresh = !demo && !invalid && !expired && shown > first;
+  $("slots").innerHTML = "";
+  for (let i = 0; i < (fresh ? first : shown); i++) addStamp(i, 0.2 + i*0.38);
+  $("giftLabel").classList.toggle("dim", (fresh ? first : shown) >= MAX);
+  const rv = $("reveal");
+  if (fresh){
+    const done = shown >= MAX, n = shown - first;
+    rv.innerHTML = done ? `${GIFT} اكتملت بطاقتك! اضغطي للاحتفال` : `${SPK} ${n > 1 ? "لديكِ أختام جديدة" : "لديكِ ختم جديد"}! اضغطي لرؤيته`;
+    rv.classList.add("show");
+    rv.onclick = () => {
+      rv.classList.remove("show");
+      play(done ? "celebrate" : "stamp");
+      for (let i = first; i < shown; i++) addStamp(i, 0.15 + (i - first)*0.55);
+      $("giftLabel").classList.toggle("dim", shown >= MAX);
+      try { localStorage.setItem("skSeen:" + id, String(shown)); } catch {}
+      if (done){ celebrated = true; setTimeout(confetti, 900 + (shown - first)*550); }
+    };
+  } else {
+    rv.classList.remove("show");
+    if (id && !demo && !invalid){ try { localStorage.setItem("skSeen:" + id, String(shown)); } catch {} }
   }
 
   const track = Array.from({length:MAX}, (_,i) => `<i class="${i < shown ? "on" : ""}" style="--d:${(0.2+i*0.38).toFixed(2)}s"></i>`).join("");
@@ -390,10 +427,25 @@ function render(d){
   $("status").querySelectorAll(".choice").forEach(b => b.onclick = () =>
     $("status").querySelectorAll(".choice").forEach(x => x.classList.toggle("sel", x === b)));
 
-  if (!invalid && !expired && stamps >= MAX && !celebrated){
+  if (!fresh && !invalid && !expired && stamps >= MAX && !celebrated){
     celebrated = true; setTimeout(confetti, 600 + MAX*380);
   }
 }
+
+function addStamp(i, delay){
+  const [x, y] = SLOTS[i], fin = i === MAX - 1;
+  const rot = [-8, 6, -4, 9, -6][i] + "deg";
+  const sparks = Array.from({length: fin ? 14 : 8}, (_,k) => `<i style="--a:${k*(fin ? 360/14 : 45) + 20}deg"></i>`).join("");
+  const extra = fin ? `<div class="rays"></div><div class="halo"></div><div class="glitter">${
+      Array.from({length:9}, (_,k) => `<i style="--x:${50 + 46*Math.cos(k*0.7)}%;--y:${50 + 46*Math.sin(k*0.7)}%;--g:${(k*0.23).toFixed(2)}s"></i>`).join("")}</div>` : "";
+  $("slots").insertAdjacentHTML("beforeend",
+    `<div class="slot${fin ? " final" : ""}" style="right:${100-x}%;top:${y}%;--d:${delay.toFixed(2)}s;--rot:${rot}">${extra}<div class="ring"></div><div class="burst">${sparks}</div><div class="cake"></div></div>`);
+}
+/* ---------- music (Sukra's own tracks) ---------- */
+const SOUNDS = { stamp: "sounds/sukra-stamp.mp3", celebrate: "sounds/sukra-celebrate.mp3" };
+const AUDIO = {};
+for (const k in SOUNDS){ try { AUDIO[k] = new Audio(SOUNDS[k]); AUDIO[k].preload = "auto"; } catch {} }
+function play(k){ const a = AUDIO[k]; if (!a) return; try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch {} }
 
 /* ---------- 3D motion: idle sway, drag to tilt, tap to flip ---------- */
 const scene = $("scene"), card = $("card"), front = $("front"), back = $("back");
