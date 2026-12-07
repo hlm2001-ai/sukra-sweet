@@ -192,14 +192,14 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .admin .out{font-size:12px;direction:ltr;word-break:break-all;background:#f3e7d8;padding:10px;border-radius:10px;text-align:left}
 .admin .row{display:flex;gap:8px}.admin .row .btn{flex:1;padding:11px 10px}
 .status:empty{display:none}
-.music{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;color:#5c2328;
-  background:linear-gradient(160deg,#fbd3dc,#ef9fb3 70%);box-shadow:0 1px 0 #ffffff99 inset,0 -3px 0 #d97c95 inset,0 4px 0 #c66a84,0 12px 22px -6px #c66a8499;display:grid;place-items:center}
-.music svg{width:26px;height:26px}
-.music::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #ef9fb3;opacity:0}
+.music{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:0;cursor:pointer;color:#5c2328;font-family:var(--font);font-size:15px;
+  background:linear-gradient(160deg,#fbd3dc,#ef9fb3 70%);box-shadow:0 1px 0 #ffffff99 inset,0 -3px 0 #d97c95 inset,0 4px 0 #c66a84,0 12px 22px -6px #c66a8499}
+.music svg{width:22px;height:22px}
+.music::before{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid #ef9fb3;opacity:0}
 .music.on svg{animation:noteBob .9s ease-in-out infinite}
 .music.on::before{animation:ripple 1.4s ease-out infinite}
 @keyframes noteBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
-@keyframes ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.15)}}
 .panel-mode .music{display:none}
 .picked{font-size:15px;margin:2px 0 8px;min-height:1.4em}
 .picked b{font-weight:400;color:#5c2328}
@@ -321,6 +321,8 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 
   <div class="hint">اسحبي البطاقة لتحريكها <svg class="ico" style="width:.8em;height:.8em"><use href="#spk"/></svg> واضغطي عليها لقلبها</div>
 
+  <button class="music" id="music" aria-label="موسيقى سُكَّرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.8l10-2.3v11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.6" ry="2.1" fill="currentColor"/></svg><span>موسيقى سُكَّرة</span></button>
+
   <div class="status" id="status"></div>
 
   <button class="btn" id="refresh" hidden>↻ حدّثي بطاقتي</button>
@@ -354,7 +356,6 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
   <div class="foot">SUKRA SWEET · SINCE 2022</div>
 </main>
 
-<button class="music" id="music" aria-label="موسيقى سُكَّرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.8l10-2.3v11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.6" ry="2.1" fill="currentColor"/></svg></button>
 <canvas id="confetti"></canvas>
 
 <script>
