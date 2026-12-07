@@ -201,7 +201,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 @keyframes noteBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
 @keyframes ripple{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.15)}}
 .panel-mode .music{display:none}
-.back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;text-decoration:none;color:#5c2328;background:#fff7ee99;border:1px solid #e3c2c9;font-family:var(--font);font-size:15px}
+.backlink{align-self:flex-start;padding:8px 18px!important;font-size:15px;text-decoration:none}
 .picked{font-size:15px;margin:2px 0 8px;min-height:1.4em}
 .picked b{font-weight:400;color:#5c2328}
 .btn.send{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:4px 0 10px;padding:12px 24px;font-size:16px;animation:revealPulse 1.6s ease-in-out infinite}
@@ -237,6 +237,14 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .admin .next b{font-family:var(--latin);font-size:16px;direction:ltr;display:inline-block}
 .admin a.btn{text-decoration:none;text-align:center;display:block}
 
+/* ---------- unified buttons: burgundy -> fuchsia ---------- */
+.btn,.cbtn,.music{color:#fff5f8!important;background:linear-gradient(135deg,#6e1834 0%,#a3245a 55%,#e0478c 100%)!important;
+  box-shadow:0 1px 0 #ffffff55 inset,0 -3px 0 #4f0f27 inset,0 5px 0 #4a0d24,0 14px 24px -8px #a3245a99!important;text-shadow:0 1px 1px #3f0a1e55}
+.btn:active,.cbtn:active,.music:active{box-shadow:0 1px 0 #ffffff55 inset,0 1px 0 #4a0d24!important}
+.cbtn svg,.music svg{color:#fff5f8!important}
+.cbtn small{color:#ffe3ee}
+.btn.sel{box-shadow:0 0 0 3px #f3dca4,0 1px 0 #ffffff55 inset,0 5px 0 #4a0d24!important;background:linear-gradient(135deg,#8a1f47,#d23a80 60%,#f06aa6)!important}
+.music::before{border-color:#e0478c}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){.slot .cake,.twk,.logo3d b,.sk-box,.sk-pc,.pearl3d{animation:none}}
 </style>
