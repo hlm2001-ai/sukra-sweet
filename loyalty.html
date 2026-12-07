@@ -192,6 +192,15 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 .admin .out{font-size:12px;direction:ltr;word-break:break-all;background:#f3e7d8;padding:10px;border-radius:10px;text-align:left}
 .admin .row{display:flex;gap:8px}.admin .row .btn{flex:1;padding:11px 10px}
 .status:empty{display:none}
+.music{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;color:#5c2328;
+  background:linear-gradient(160deg,#fbd3dc,#ef9fb3 70%);box-shadow:0 1px 0 #ffffff99 inset,0 -3px 0 #d97c95 inset,0 4px 0 #c66a84,0 12px 22px -6px #c66a8499;display:grid;place-items:center}
+.music svg{width:26px;height:26px}
+.music::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #ef9fb3;opacity:0}
+.music.on svg{animation:noteBob .9s ease-in-out infinite}
+.music.on::before{animation:ripple 1.4s ease-out infinite}
+@keyframes noteBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.45)}}
+.panel-mode .music{display:none}
 .picked{font-size:15px;margin:2px 0 8px;min-height:1.4em}
 .picked b{font-weight:400;color:#5c2328}
 .btn.send{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:4px 0 10px;padding:12px 24px;font-size:16px;animation:revealPulse 1.6s ease-in-out infinite}
@@ -331,6 +340,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
   <div class="foot">SUKRA SWEET · SINCE 2022</div>
 </main>
 
+<button class="music" id="music" aria-label="موسيقى سُكَّرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.8l10-2.3v11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.6" ry="2.1" fill="currentColor"/></svg></button>
 <canvas id="confetti"></canvas>
 
 <script>
@@ -393,6 +403,7 @@ function render(d){
   if (id && !demo && !invalid){ try { const v = localStorage.getItem("skSeen:" + id); seenBefore = v === null ? null : parseInt(v, 10); } catch {} }
   const first = seenBefore === null ? 0 : Math.min(seenBefore, shown);
   const fresh = !demo && !invalid && !expired && shown > first;
+  isComplete = !invalid && stamps >= MAX;
   $("slots").innerHTML = "";
   for (let i = 0; i < (fresh ? first : shown); i++) addStamp(i, 0.2 + i*0.38);
   $("giftLabel").classList.toggle("dim", (fresh ? first : shown) >= MAX);
@@ -460,8 +471,20 @@ function addStamp(i, delay){
 /* ---------- music (Sukra's own tracks) ---------- */
 const SOUNDS = { stamp: "sounds/sukra-stamp.mp3", celebrate: "sounds/sukra-celebrate.mp3" };
 const AUDIO = {};
-for (const k in SOUNDS){ try { AUDIO[k] = new Audio(SOUNDS[k]); AUDIO[k].preload = "auto"; } catch {} }
-function play(k){ const a = AUDIO[k]; if (!a) return; try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch {} }
+let current = null, isComplete = false;
+function play(k){
+  try {
+    if (current){ current.pause(); }
+    const a = AUDIO[k] || (AUDIO[k] = new Audio(SOUNDS[k]));
+    a.currentTime = 0; current = a; a.onended = () => $("music").classList.remove("on");
+    const p = a.play(); $("music").classList.add("on");
+    if (p && p.catch) p.catch(() => { $("music").classList.remove("on"); });
+  } catch {}
+}
+function toggleMusic(){
+  if (current && !current.paused){ current.pause(); $("music").classList.remove("on"); return; }
+  play(isComplete ? "celebrate" : "stamp");
+}
 
 /* ---------- 3D motion: idle sway, drag to tilt, tap to flip ---------- */
 const scene = $("scene"), card = $("card"), front = $("front"), back = $("back");
@@ -653,6 +676,7 @@ async function load(){
     $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("مرحباً سُكَّرة، أودّ حجز العربة");
     $("waNum").textContent = CONFIG.whatsapp.replace(/^968/, "").replace(/(\d{4})(\d{4})/, "$1 $2");
   } else $("wa").remove();
+  $("music").onclick = toggleMusic;
   $("refresh").onclick = async () => { $("refresh").textContent = "لحظات…"; await load(); $("refresh").textContent = "↻ حدّثي بطاقتي"; };
   if (MODE === "panel"){ panelMode(); return; }
   await load();
