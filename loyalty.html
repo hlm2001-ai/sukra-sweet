@@ -520,10 +520,42 @@ function parseCSV(t){
   if (cur || row.length){ row.push(cur); rows.push(row); }
   return rows;
 }
+/* read the sheet with a <script> request (works on every phone, no CORS), fall back to CSV */
+const SK_PENDING = {};
+let skReq = 0;
+window.google = window.google || {};
+google.visualization = google.visualization || {};
+google.visualization.Query = google.visualization.Query || {};
+google.visualization.Query.setResponse = d => { const f = SK_PENDING[d && d.reqId]; if (f) f(d); };
+function rowsViaScript(){
+  return new Promise((resolve, reject) => {
+    const id = String(++skReq), cb = "skCb" + id + "_" + Date.now();
+    const base = CONFIG.sheetCsvUrl.split("?")[0];
+    const gid = (CONFIG.sheetCsvUrl.match(/gid=(\d+)/) || [,"0"])[1];
+    const sc = document.createElement("script");
+    const finish = () => { clearTimeout(timer); delete SK_PENDING[id]; try { delete window[cb]; } catch {} sc.remove(); };
+    const handle = d => {
+      finish();
+      if (!d || d.status === "error" || !d.table) return reject(new Error("sheet"));
+      resolve(d.table.rows.map(r => (r.c || []).map(c => c == null ? "" : String(c.f != null ? c.f : (c.v != null ? c.v : "")))));
+    };
+    SK_PENDING[id] = handle; window[cb] = handle;
+    const timer = setTimeout(() => { finish(); reject(new Error("timeout")); }, 12000);
+    sc.onerror = () => { finish(); reject(new Error("load")); };
+    sc.src = `${base}?tqx=reqId:${id};out:json;responseHandler:${cb}&headers=1&gid=${gid}&t=${Date.now()}`;
+    document.head.appendChild(sc);
+  });
+}
+async function sheetRows(){
+  try { return await rowsViaScript(); }
+  catch (e) {
+    const url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+    return parseCSV(await (await fetch(url, {cache:"no-store"})).text());
+  }
+}
 async function fromSheet(id){
-  const url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-  const txt = await (await fetch(url, {cache:"no-store"})).text();
-  const row = parseCSV(txt).find(r => (r[0]||"").trim().toLowerCase() === id.trim().toLowerCase());
+  const rows = await sheetRows();
+  const row = rows.find(r => (r[0]||"").trim().toLowerCase() === id.trim().toLowerCase());
   if (!row) return {invalid:true, id};
   return {id: row[0].trim(), name: (row[1]||"").trim(), stamps: toLatin(row[2]).trim(), date: row[3]};
 }
@@ -557,8 +589,7 @@ async function setupAdmin(){
   const fill = async () => {
     $("aList").textContent = "لحظة…";
     try {
-      const url = CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-      const rows = parseCSV(await (await fetch(url, {cache:"no-store"})).text())
+      const rows = (await sheetRows())
         .filter(r => /^[A-Za-z]+-?\d+$/.test((r[0]||"").trim()));
       let maxN = 0;
       rows.forEach(r => { const n = parseInt(r[0].replace(/\D/g,""), 10); if (n > maxN) maxN = n; });
