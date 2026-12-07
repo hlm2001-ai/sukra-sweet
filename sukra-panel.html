@@ -326,8 +326,8 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
               <div class="mini-logo" aria-label="سُكَّرة"></div>
               <h3>طريقة جمع الأختام</h3>
               <ul class="rules">
-                <li>كل حجز للعربة = ختم واحد</li>
-                <li>٥ أختام = خصم ٥ ريالات أو هدية</li>
+                <li>كل طلب = ختم واحد</li>
+                <li>٥ أختام = هدية من سُكَّرة</li>
                 <li>صلاحية البطاقة سنة كاملة</li>
               </ul>
               <div class="sep"></div>
@@ -348,7 +348,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 
   <button class="btn reveal" id="reveal"></button>
 
-  <div class="offer"><i></i><span>٥ أختام = خصم ٥ ريالات أو هدية</span><i></i></div>
+  <div class="offer"><i></i><span>٥ أختام = هدية من سُكَّرة</span><i></i></div>
 
   <div class="hint">اسحبي البطاقة لتحريكها <svg class="ico" style="width:.8em;height:.8em"><use href="#spk"/></svg> واضغطي عليها لقلبها</div>
 
@@ -478,28 +478,20 @@ function render(d){
   if (invalid){
     html = `<div class="big">لم نعثر على هذه البطاقة</div>يُرجى التواصل مع سُكَّرة للتأكد من رابط بطاقتك.`;
   } else if (expired){
-    html = `${who}<div class="big">انتهت صلاحية البطاقة</div>شكراً لكِ على عامٍ جميل مع سُكَّرة ${HEART} اطلبي بطاقة جديدة في حجزك القادم.`;
+    html = `${who}<div class="big">انتهت صلاحية البطاقة</div>شكراً لكِ على عامٍ جميل مع سُكَّرة ${HEART} اطلبي بطاقة جديدة مع طلبك القادم.`;
   } else if (stamps >= MAX){
-    html = `${who}<div class="big">مبارك! أكملتِ ٥ أختام ${HEART}</div>اختاري هديتك:
-      <div class="choices"><button class="btn choice" data-c="خصم ٥ ريالات">خصم ٥ ريالات</button><button class="btn choice" data-c="هدية من سُكَّرة">${GIFT} هدية من سُكَّرة</button></div>
-      <div class="picked" id="picked"></div>
-      <a class="btn send" id="sendChoice" target="_blank" rel="noopener" hidden>${WA_ICON} أرسلي اختيارك لسُكَّرة</a>
-      <div class="small">وأظهري هذه الصفحة لسُكَّرة في حجزك القادم</div>`;
+    html = `${who}<div class="big">مبارك! أكملتِ ٥ أختام ${HEART}</div>وحصلتِ على هدية من سُكَّرة ${GIFT}
+      <div><a class="btn send" id="sendDone" target="_blank" rel="noopener">${WA_ICON} أبلغي سُكَّرة عبر واتساب</a></div>
+      <div class="small">وأظهري هذه الصفحة لسُكَّرة مع طلبك القادم</div>`;
   } else {
     html = "";
   }
   $("status").innerHTML = html;
-  const pick = c => {
-    $("status").querySelectorAll(".choice").forEach(x => x.classList.toggle("sel", x.dataset.c === c));
-    const sb = $("sendChoice"); if (!sb) return;
-    $("picked").innerHTML = `اخترتِ: <b>${c}</b>`;
-    const msg = `مرحباً سُكَّرة ${"\u{1F497}"}\nأنا ${name || ""}${id ? ` (رقم البطاقة ${id})` : ""}، وقد أكملتُ ٥ أختام في بطاقة الولاء.\nاخترتُ: ${c}`;
-    sb.href = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}` : "#";
-    sb.hidden = false;
-    try { localStorage.setItem("skPick:" + (id || "demo"), c); } catch {}
-  };
-  $("status").querySelectorAll(".choice").forEach(b => b.onclick = () => pick(b.dataset.c));
-  try { const prev = localStorage.getItem("skPick:" + (id || "demo")); if (prev && $("sendChoice")) pick(prev); } catch {}
+  const sd = $("sendDone");
+  if (sd){
+    const msg = `مرحباً سُكَّرة ${"\u{1F497}"}\nأنا ${name || ""}${id ? ` (رقم البطاقة ${id})` : ""}، وقد أكملتُ ٥ أختام في بطاقة الولاء وحصلتُ على هدية.`;
+    sd.href = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}` : "#";
+  }
 
   if (!fresh && !invalid && !expired && stamps >= MAX && !celebrated){
     celebrated = true; setTimeout(confetti, 600 + MAX*380);
@@ -735,7 +727,7 @@ async function setupAdmin(){
           <button class="btn" data-copy="${esc(id)}">نسخ</button><button class="btn" data-wa="${esc(id)}" data-name="${nm}">واتساب</button></div>`;
       }).join("") : "لا توجد زبونات في الجدول بعد.";
       $("aList").querySelectorAll("[data-wa]").forEach(b => b.onclick = () => {
-        const msg = `أهلاً ${b.dataset.name} 💗\nهذه بطاقة ولائك من سُكَّرة 🎀\nكل حجز للعربة يمنحكِ ختماً، وعند اكتمال ٥ أختام تحصلين على خصم ٥ ريالات أو هدية!\nاحتفظي بهذا الرابط، وكلما فتحتِه ستجدين أختامك الجديدة:\n${cardUrl(b.dataset.wa)}`;
+        const msg = `أهلاً ${b.dataset.name} 💗\nهذه بطاقة ولائك من سُكَّرة 🎀\nكل طلب يمنحكِ ختماً، وعند اكتمال ٥ أختام تحصلين على هدية من سُكَّرة!\nاحتفظي بهذا الرابط، وكلما فتحتِه ستجدين أختامك الجديدة:\n${cardUrl(b.dataset.wa)}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
       });
       $("aList").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
@@ -772,7 +764,7 @@ function panelMode(){
     $("bIg").textContent = "@" + CONFIG.instagram;
   }
   if (CONFIG.whatsapp){
-    $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("مرحباً سُكَّرة، أودّ حجز العربة");
+    $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("مرحباً سُكَّرة، أودّ تقديم طلب");
     $("waNum").textContent = CONFIG.whatsapp.replace(/^968/, "").replace(/(\d{4})(\d{4})/, "$1 $2");
   } else $("wa").remove();
   $("music").onclick = toggleMusic;
