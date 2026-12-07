@@ -262,7 +262,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
               <h3>طريقة جمع الأختام</h3>
               <ul class="rules">
                 <li>كل حجز للعربة = ختم واحد</li>
-                <li>٥ أختام = خصم ٥ ريال أو هدية</li>
+                <li>٥ أختام = خصم ٥ ريالات أو هدية</li>
                 <li>صلاحية البطاقة سنة كاملة</li>
               </ul>
               <div class="sep"></div>
@@ -281,9 +281,9 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
     </div>
   </div>
 
-  <div class="offer"><i></i><span>٥ أختام = خصم ٥ ريال أو هدية</span><i></i></div>
+  <div class="offer"><i></i><span>٥ أختام = خصم ٥ ريالات أو هدية</span><i></i></div>
 
-  <div class="hint">اسحبي البطاقة لتتحرك <svg class="ico" style="width:.8em;height:.8em"><use href="#spk"/></svg> واضغطي عليها لتنقلب</div>
+  <div class="hint">اسحبي البطاقة لتحريكها <svg class="ico" style="width:.8em;height:.8em"><use href="#spk"/></svg> واضغطي عليها لقلبها</div>
 
   <div class="status" id="status"></div>
 
@@ -304,8 +304,8 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
     <h4>لوحة سُكَّرة <span class="hwrap"><i class="ico h"></i><svg class="s"><use href="#spk"/></svg><svg class="s s2"><use href="#spk"/></svg></span></h4>
     <div class="next" id="aNext"></div>
     <a class="btn" id="aSheet" target="_blank" rel="noopener">افتحي جدول الزبونات</a>
-    <div class="small">الزبونات (اضغطي واتساب عشان ترسلين لها بطاقتها):</div>
-    <div class="list" id="aList">لحظة…</div>
+    <div class="small">الزبونات (اضغطي «واتساب» لإرسال البطاقة):</div>
+    <div class="list" id="aList">لحظات…</div>
     <button class="btn" id="aReload">↻ حدّثي القائمة</button>
   </div>
 
@@ -381,12 +381,12 @@ function render(d){
   const who = "" && (name && !invalid) ? `<div class="who"><span>الاسم: <b>${esc(name)}</b></span><span>صالحة حتى: <b>${fmt(exp)}</b></span></div>` : "";
   let html;
   if (invalid){
-    html = `<div class="big">ما لقينا هالبطاقة</div>تواصلي مع سُكَّرة عشان تتأكد من رابط بطاقتك.`;
+    html = `<div class="big">لم نعثر على هذه البطاقة</div>يُرجى التواصل مع سُكَّرة للتأكد من رابط بطاقتك.`;
   } else if (expired){
-    html = `${who}<div class="big">انتهت صلاحية البطاقة</div>شكراً على سنة حلوة مع سُكَّرة ${HEART} اطلبي بطاقة جديدة في حجزك الجاي.`;
+    html = `${who}<div class="big">انتهت صلاحية البطاقة</div>شكراً لكِ على عامٍ جميل مع سُكَّرة ${HEART} اطلبي بطاقة جديدة في حجزك القادم.`;
   } else if (stamps >= MAX){
-    html = `${who}<div class="big">مبروك! كمّلتي ٥ أختام ${HEART}</div>اختاري هديتك:
-      <div class="choices"><button class="btn choice">خصم ٥ ريال</button><button class="btn choice">${GIFT} هدية من سُكَّرة</button></div>
+    html = `${who}<div class="big">مبارك! أكملتِ ٥ أختام ${HEART}</div>اختاري هديتك:
+      <div class="choices"><button class="btn choice">خصم ٥ ريالات</button><button class="btn choice">${GIFT} هدية من سُكَّرة</button></div>
       <div class="small">أظهري هذه الصفحة لسُكَّرة في حجزك القادم</div>`;
   } else {
     html = "";
@@ -567,7 +567,7 @@ async function load(){
     return;
   }
   $("refresh").hidden = false;
-  if (lastKey === null) $("status").innerHTML = "لحظة… نجيب بطاقتك " + HEART;
+  if (lastKey === null) $("status").innerHTML = "لحظات… نُحضّر بطاقتك " + HEART;
   try {
     const d = await fromSheet(id);
     const key = JSON.stringify(d);
@@ -576,7 +576,7 @@ async function load(){
       lastKey = key; render(d);
     }
   } catch {
-    $("status").innerHTML = `<div class="big">ما قدرنا نجيب البطاقة</div>تأكدي من الإنترنت وحدّثي الصفحة.`;
+    $("status").innerHTML = `<div class="big">تعذّر تحميل البطاقة</div>تأكدي من اتصالك بالإنترنت، ثم أعيدي تحميل الصفحة.`;
   }
 }
 
@@ -587,28 +587,28 @@ async function setupAdmin(){
   $("admin").classList.add("show");
   $("aSheet").href = SHEET_EDIT;
   const fill = async () => {
-    $("aList").textContent = "لحظة…";
+    $("aList").textContent = "لحظات…";
     try {
       const rows = (await sheetRows())
         .filter(r => /^[A-Za-z]+-?\d+$/.test((r[0]||"").trim()));
       let maxN = 0;
       rows.forEach(r => { const n = parseInt(r[0].replace(/\D/g,""), 10); if (n > maxN) maxN = n; });
       const next = "S-" + String(maxN + 1).padStart(3, "0");
-      $("aNext").innerHTML = `زبونة جديدة؟ افتحي الجدول واكتبي في أول سطر فاضي <b>اسمها</b> بس.<br>رقم البطاقة (${next}) والتاريخ يطلعون لحالهم.<br>وبعدين ارجعي هنا واضغطي "حدّثي القائمة".`;
+      $("aNext").innerHTML = `زبونة جديدة؟ افتحي الجدول واكتبي <b>اسمها</b> فقط في أول سطر فارغ،<br>وسيظهر رقم البطاقة (${next}) والتاريخ تلقائياً.<br>ثم عودي إلى هنا واضغطي «حدّثي القائمة».`;
       $("aList").innerHTML = rows.length ? rows.map(r => {
         const id = r[0].trim(), nm = esc((r[1]||"").trim() || "—"), st = toLatin(r[2]).trim() || "0";
         return `<div class="cust"><div class="nm"><b>${nm}</b><small>${AR(st)} من ${AR(MAX)} أختام · <bdi dir="ltr">${esc(id)}</bdi></small></div>
           <button class="btn" data-copy="${esc(id)}">نسخ</button><button class="btn" data-wa="${esc(id)}" data-name="${nm}">واتساب</button></div>`;
-      }).join("") : "ما في زبونات في الجدول للحين.";
+      }).join("") : "لا توجد زبونات في الجدول بعد.";
       $("aList").querySelectorAll("[data-wa]").forEach(b => b.onclick = () => {
-        const msg = `أهلاً ${b.dataset.name} 💗\nهذي بطاقة ولاء سُكَّرة حقتك 🎀\nكل حجز للعربة = ختم، وبعد ٥ أختام لك خصم ٥ ريال أو هدية!\nاحفظي الرابط، وكل ما تفتحينه تشوفين أختامك الجديدة:\n${cardUrl(b.dataset.wa)}`;
+        const msg = `أهلاً ${b.dataset.name} 💗\nهذه بطاقة ولائك من سُكَّرة 🎀\nكل حجز للعربة يمنحكِ ختماً، وعند اكتمال ٥ أختام تحصلين على خصم ٥ ريالات أو هدية!\nاحتفظي بهذا الرابط، وكلما فتحتِه ستجدين أختامك الجديدة:\n${cardUrl(b.dataset.wa)}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
       });
       $("aList").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
         try { await navigator.clipboard.writeText(cardUrl(b.dataset.copy)); b.textContent = "تم ✓"; } catch { prompt("انسخي الرابط:", cardUrl(b.dataset.copy)); }
         setTimeout(() => b.textContent = "نسخ", 1500);
       });
-    } catch { $("aList").textContent = "ما قدرنا نقرا الجدول، تأكدي من الإنترنت."; }
+    } catch { $("aList").textContent = "تعذّرت قراءة الجدول، تأكدي من اتصالك بالإنترنت."; }
   };
   $("aReload").onclick = fill;
   fill();
@@ -620,10 +620,10 @@ async function setupAdmin(){
     $("bIg").textContent = "@" + CONFIG.instagram;
   }
   if (CONFIG.whatsapp){
-    $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("مرحبا سُكَّرة، أبغى أحجز العربة");
+    $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("مرحباً سُكَّرة، أودّ حجز العربة");
     $("waNum").textContent = CONFIG.whatsapp.replace(/^968/, "").replace(/(\d{4})(\d{4})/, "$1 $2");
   } else $("wa").remove();
-  $("refresh").onclick = async () => { $("refresh").textContent = "لحظة…"; await load(); $("refresh").textContent = "↻ حدّثي بطاقتي"; };
+  $("refresh").onclick = async () => { $("refresh").textContent = "لحظات…"; await load(); $("refresh").textContent = "↻ حدّثي بطاقتي"; };
   await load();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   if (P.has("admin")) setupAdmin();
