@@ -716,7 +716,7 @@ async function load(){
 /*ADMIN*/
 /* ---------- admin ---------- */
 const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/169w0dHwsVv7QS3rbTLvm1TEiRaHgMkxBIIoUx8ZQ79M/edit";
-function cardUrl(id){ const u = new URL(location.pathname, location.origin); u.searchParams.set("id", id); return u.toString(); }
+function cardUrl(id){ const u = new URL("loyalty.html", location.href); u.search = ""; u.hash = ""; u.searchParams.set("id", id); return u.toString(); }
 async function setupAdmin(){
   $("admin").classList.add("show");
   $("aSheet").href = SHEET_EDIT;
@@ -766,6 +766,7 @@ function panelMode(){
 /*/ADMIN*/
 
 (async function init(){
+  if (MODE === "panel" && P.get("id")){ location.replace(new URL("loyalty.html?id=" + encodeURIComponent(P.get("id")), location.href).toString()); return; }
   if (CONFIG.instagram){
     $("igName").textContent = "@" + CONFIG.instagram; $("ig").href = "https://instagram.com/" + CONFIG.instagram;
     $("bIg").textContent = "@" + CONFIG.instagram;

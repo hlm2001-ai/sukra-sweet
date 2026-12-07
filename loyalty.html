@@ -700,6 +700,7 @@ async function load(){
 
 
 (async function init(){
+  if (MODE === "panel" && P.get("id")){ location.replace(new URL("loyalty.html?id=" + encodeURIComponent(P.get("id")), location.href).toString()); return; }
   if (CONFIG.instagram){
     $("igName").textContent = "@" + CONFIG.instagram; $("ig").href = "https://instagram.com/" + CONFIG.instagram;
     $("bIg").textContent = "@" + CONFIG.instagram;
