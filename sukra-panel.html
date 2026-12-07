@@ -201,6 +201,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
 @keyframes noteBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
 @keyframes ripple{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.15)}}
 .panel-mode .music{display:none}
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;text-decoration:none;color:#5c2328;background:#fff7ee99;border:1px solid #e3c2c9;font-family:var(--font);font-size:15px}
 .picked{font-size:15px;margin:2px 0 8px;min-height:1.4em}
 .picked b{font-weight:400;color:#5c2328}
 .btn.send{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:4px 0 10px;padding:12px 24px;font-size:16px;animation:revealPulse 1.6s ease-in-out infinite}
@@ -338,6 +339,7 @@ main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px
     </a>
   </div>
 
+  <a class="back" href="./">→ العودة إلى لوحة إدارة سُكَّرة</a>
   <div class="admin show" id="gate">
     <h4>لوحة سُكَّرة</h4>
     <label>الرمز السري <input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
