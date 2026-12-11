@@ -1832,7 +1832,7 @@ function skSetupAudio(o){
  if(customAudioPath(o.track))addOption(o.track,true);
  function sync(){
   const ready=skAudioReady(),signed=!!skAudioSession&&skAudioSession.expires>Date.now()+30000;
-  login.hidden=signed||!ready;email.hidden=signed||!ready;pass.hidden=signed||!ready;logout.hidden=!signed;
+  login.hidden=signed||!ready;email.hidden=signed||!ready;pass.hidden=signed||!ready;logout.hidden=!signed;email.disabled=signed||!ready||box.hidden;pass.disabled=signed||!ready||box.hidden;
   upload.disabled=!signed||!ready;file.disabled=!signed||!ready;$('#skAudioScope').disabled=!signed||!ready;
  }
  async function listLibrary(){
@@ -1845,8 +1845,8 @@ function skSetupAudio(o){
   }catch(e){if(form.isConnected)display(e.message)}
  }
  $('#skAddAudio').onclick=()=>{
-  box.hidden=!box.hidden;if(box.hidden)return;
-  sync();if(!skAudioReady())display('ميزة رفع المقاطع تحتاج إلى تفعيل التخزين السحابي. المقاطع الحالية تعمل كالمعتاد.');
+  box.hidden=!box.hidden;sync();if(box.hidden)return;
+  if(!skAudioReady())display('ميزة رفع المقاطع تحتاج إلى تفعيل التخزين السحابي. المقاطع الحالية تعمل كالمعتاد.');
   else if(skAudioSession){display('اختاري ملف MP3 من الهاتف.');listLibrary()}
   else display('سجّلي دخول مسؤول التخزين لرفع المقاطع.');
  };
