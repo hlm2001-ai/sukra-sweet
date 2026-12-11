@@ -1792,7 +1792,7 @@ function legacyCopy(url){const t=document.createElement('textarea');t.value=url;
 
 /* Custom audio — storage configuration must be completed before release.
    Only a Supabase publishable/anon key belongs here, NEVER a service_role key. */
-const SK_AUDIO_CONFIG={url:'',key:'',bucket:'sukra-audio'};
+const SK_AUDIO_CONFIG={url:'https://mxskqxclofmliqjpweik.supabase.co',key:'sb_publishable_Rrk17qXvDgvHiyeFbJQkOw_gn7wagxh',bucket:'sukra-audio'};
 let skAudioSession=null;
 function customAudioPath(v){return typeof v==='string'&&/^(library|gift)\/[0-9a-f-]{36}(?:-[A-Za-z0-9_-]{1,180})?\.mp3$/.test(v)?v:''}
 function skAudioReady(){return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SK_AUDIO_CONFIG.url)&&!!SK_AUDIO_CONFIG.key}
